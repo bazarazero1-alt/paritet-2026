@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ПАРИТЕТ. Ценим друг друга</title>
+<style>
+  :root{
+    --bg:#0f1e3a; --bg2:#16294d; --card:#ffffff; --ink:#1b2333; --muted:#6b7488;
+    --gold:#c9a24a; --gold2:#e7cf8f; --line:#e3e6ee; --ok:#2e7d4f; --err:#b3261e;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,sans-serif;
+    color:var(--ink);background:linear-gradient(160deg,var(--bg),var(--bg2)) fixed;min-height:100vh}
+  .wrap{max-width:720px;margin:0 auto;padding:28px 16px 60px}
+  header{color:#fff;text-align:center;padding:18px 8px 26px}
+  .brand{letter-spacing:.35em;font-weight:700;font-size:14px;color:var(--gold2)}
+  h1{font-size:30px;margin:10px 0 12px;font-weight:700}
+  h1 span{color:var(--gold)}
+  .lead{color:#c9d2e6;font-size:15px;line-height:1.5;margin:0 auto;max-width:560px}
+  .rules{margin:18px auto 0;max-width:560px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+  .chip{font-size:12.5px;color:#e9edf7;border:1px solid rgba(231,207,143,.45);border-radius:999px;padding:5px 11px}
+  form{display:flex;flex-direction:column;gap:14px}
+  .card{background:var(--card);border-radius:16px;padding:18px 18px 16px;box-shadow:0 6px 24px rgba(0,0,0,.18)}
+  .num{display:inline-block;min-width:26px;height:26px;line-height:26px;text-align:center;border-radius:50%;
+    background:var(--bg);color:var(--gold2);font-size:13px;font-weight:700;margin-right:8px}
+  .title{font-weight:700;font-size:17px;display:flex;align-items:center}
+  .q{color:var(--muted);font-size:14.5px;margin:6px 0 12px;line-height:1.45}
+  input[type=text],textarea{width:100%;font:inherit;font-size:16px;padding:11px 13px;border:1.5px solid var(--line);
+    border-radius:10px;outline:none;background:#fbfcfe;transition:border-color .15s}
+  input[type=text]:focus,textarea:focus{border-color:var(--gold)}
+  input:disabled{background:#f1f2f5;color:#aaa}
+  textarea{min-height:86px;resize:vertical}
+  .skip{display:flex;align-items:center;gap:8px;margin-top:10px;font-size:14px;color:var(--muted);cursor:pointer;user-select:none}
+  .skip input{width:18px;height:18px;accent-color:var(--gold)}
+  .thanks-head{color:#fff;text-align:center;margin:22px 0 2px}
+  .thanks-head h2{margin:0 0 6px;font-size:21px}
+  .thanks-head p{margin:0;color:#c9d2e6;font-size:14.5px}
+  .thx{border-left:4px solid var(--gold)}
+  .thx label{display:block;font-size:13.5px;color:var(--muted);margin:0 0 6px}
+  .thx .row+.row{margin-top:12px}
+  .rm{background:none;border:0;color:var(--muted);font-size:13px;cursor:pointer;margin-top:10px;padding:0;text-decoration:underline}
+  .add{align-self:center;background:transparent;color:var(--gold2);border:1.5px dashed rgba(231,207,143,.6);
+    border-radius:12px;padding:10px 16px;font:inherit;font-size:15px;cursor:pointer}
+  .submit{margin-top:10px;background:linear-gradient(135deg,var(--gold),#b38a33);color:#1b1405;border:0;border-radius:14px;
+    padding:16px;font:inherit;font-size:17px;font-weight:700;cursor:pointer;box-shadow:0 6px 18px rgba(201,162,74,.35)}
+  .submit:disabled{opacity:.6;cursor:default}
+  .msg{text-align:center;font-size:14.5px;min-height:20px;color:#ffd7d3}
+  .done{display:none;text-align:center;color:#fff;padding:60px 10px}
+  .done .big{font-size:58px}
+  .done h2{font-size:26px;margin:12px 0 8px}
+  .done p{color:#c9d2e6;font-size:15.5px;line-height:1.5;max-width:480px;margin:0 auto}
+  .hp{position:absolute;left:-9999px}
+  footer{text-align:center;color:#8b97b3;font-size:12.5px;margin-top:22px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="brand">ПАРИТЕТ</div>
+    <h1>Ценим <span>друг друга</span></h1>
+    <p class="lead">Впишите под каждой номинацией фамилию и имя коллеги, который, по-вашему, её заслуживает. Можно выбрать любого сотрудника компании — из любого подразделения, на любой должности и в любом формате работы.</p>
+    <div class="rules">
+      <span class="chip">🔒 Голосование анонимное</span>
+      <span class="chip">⏭ Любой вопрос можно пропустить</span>
+      <span class="chip">🏆 Объявим только победителей</span>
+    </div>
+  </header>
+
+  <form id="f" novalidate>
+    <div id="noms"></div>
+
+    <div class="thanks-head">
+      <h2>💛 Слова благодарности</h2>
+      <p>По желанию: напишите несколько тёплых слов любому коллеге — независимо от итогов конкурса.</p>
+    </div>
+    <div id="thx"></div>
+    <button type="button" class="add" id="addThx">+ Поблагодарить ещё одного коллегу</button>
+
+    <input type="text" name="_honey" class="hp" tabindex="-1" autocomplete="off">
+    <button type="submit" class="submit" id="send">Отправить голос</button>
+    <div class="msg" id="msg"></div>
+  </form>
+
+  <div class="done" id="done">
+    <div class="big">🎉</div>
+    <h2>Спасибо, ваш голос принят!</h2>
+    <p>Итоги объявим на корпоративе. Хорошего праздника!</p>
+  </div>
+
+  <footer>АО «РДЦ ПАРИТЕТ»</footer>
+</div>
+
+<script>
+// ====== НАСТРОЙКА ======
+const RECEIVER = "bazarazero1@gmail.com";   // адрес, куда приходят ответы
+// =======================
+
+const NOMINATIONS = [
+  ["Мастер коммуникации","Кто умеет находить общий язык с самыми разными клиентами?"],
+  ["Мастер доводить до конца","Кто доводит до результата даже самые трудоёмкие задачи?"],
+  ["Плечо команды","К кому вы обращаетесь, когда нужна помощь, и знаете, что вам помогут?"],
+  ["Орлиный глаз","Кто замечает ошибку, которую уже пропустили три человека?"],
+  ["Хранитель спокойствия","Кто сохраняет самообладание, когда всё срочно и одновременно?"],
+  ["Двигатель идей","Кто предлагает выход, когда команда уже перебрала очевидные варианты?"],
+  ["Коллега, которому хочется сказать спасибо","Кто особенно выручил вас в этом году?"],
+  ["Улыбка года","Кто из коллег чаще всего поднимает вам настроение и заряжает своим оптимизмом?"],
+  ["Мастер многозадачности","Кто умеет успешно справляться с несколькими задачами одновременно?"],
+  ["Чувство юмора года","Кто из коллег умеет удачной шуткой сделать рабочий день приятнее?"]
+];
+
+const noms = document.getElementById("noms");
+NOMINATIONS.forEach(([t,q],i)=>{
+  const c = document.createElement("div");
+  c.className="card";
+  c.innerHTML = `
+    <div class="title"><span class="num">${i+1}</span>${t}</div>
+    <div class="q">${q}</div>
+    <input type="text" data-nom="${i}" placeholder="Фамилия Имя коллеги" autocomplete="off">
+    <label class="skip"><input type="checkbox" data-skip="${i}"> Затрудняюсь ответить</label>`;
+  noms.appendChild(c);
+});
+noms.addEventListener("change",e=>{
+  const i=e.target.dataset.skip; if(i===undefined) return;
+  const inp=noms.querySelector(`input[data-nom="${i}"]`);
+  inp.disabled=e.target.checked; if(e.target.checked) inp.value="";
+});
+noms.addEventListener("input",e=>{
+  const i=e.target.dataset.nom; if(i===undefined) return;
+  if(e.target.value.trim()) noms.querySelector(`input[data-skip="${i}"]`).checked=false;
+});
+
+const thx=document.getElementById("thx");
+function addThx(){
+  const c=document.createElement("div");
+  c.className="card thx";
+  c.innerHTML=`
+    <div class="row"><label>Кому</label><input type="text" class="tTo" placeholder="Фамилия Имя коллеги" autocomplete="off"></div>
+    <div class="row"><label>Слова благодарности</label><textarea class="tTxt" placeholder="Спасибо за…"></textarea></div>
+    ${thx.children.length?'<button type="button" class="rm">Убрать</button>':''}`;
+  const rm=c.querySelector(".rm"); if(rm) rm.onclick=()=>c.remove();
+  thx.appendChild(c);
+}
+addThx();
+document.getElementById("addThx").onclick=addThx;
+
+const tidy=s=>s.replace(/\s+/g," ").trim();
+const form=document.getElementById("f"), msg=document.getElementById("msg"), btn=document.getElementById("send");
+
+function showDone(){ form.style.display="none"; document.getElementById("done").style.display="block"; window.scrollTo(0,0); }
+try{ if(localStorage.getItem("paritet_voted_2026")) showDone(); }catch(e){}
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault(); msg.textContent="";
+  if(form._honey.value) return;
+  const data={ _subject:"Голос — ПАРИТЕТ. Ценим друг друга", _template:"table", _captcha:"false" };
+  let any=false;
+  NOMINATIONS.forEach(([t],i)=>{
+    const v=tidy(noms.querySelector(`input[data-nom="${i}"]`).value);
+    data[`${String(i+1).padStart(2,"0")}. ${t}`]= v || "— пропущено —";
+    if(v) any=true;
+  });
+  let n=0;
+  thx.querySelectorAll(".thx").forEach(c=>{
+    const to=tidy(c.querySelector(".tTo").value), tx=c.querySelector(".tTxt").value.trim();
+    if(to||tx){ n++; data[`Благодарность ${n} — кому`]=to||"(не указано)"; data[`Благодарность ${n} — текст`]=tx||"(без текста)"; any=true; }
+  });
+  if(!any){ msg.textContent="Заполните хотя бы одну номинацию или напишите благодарность."; return; }
+  if(!confirm("Отправить голос? Изменить его после отправки будет нельзя.")) return;
+
+  btn.disabled=true; btn.textContent="Отправляем…";
+  try{
+    const r=await fetch("https://formsubmit.co/ajax/"+RECEIVER,{
+      method:"POST", headers:{"Content-Type":"application/json","Accept":"application/json"}, body:JSON.stringify(data)
+    });
+    const j=await r.json().catch(()=>({}));
+    if(!r.ok || String(j.success)==="false") throw new Error(j.message||"Ошибка отправки");
+    try{ localStorage.setItem("paritet_voted_2026","1"); }catch(e){}
+    showDone();
+  }catch(err){
+    msg.textContent="Не удалось отправить. Проверьте интернет и попробуйте ещё раз.";
+    btn.disabled=false; btn.textContent="Отправить голос";
+  }
+});
+</script>
+</body>
+</html>
