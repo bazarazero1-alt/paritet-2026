@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#1f2b45">
+<meta name="robots" content="noindex, nofollow">
+<title>ПАРИТЕТ. Ценим друг друга — номинации</title>
+<style>
+  :root {
+    --ink: #1f2b45;
+    --ink-soft: #55607a;
+    --paper: #f6f1e8;
+    --card: #fffdf9;
+    --gold: #b8862f;
+    --gold-soft: #f1e3c4;
+    --line: #e4dccd;
+    --ok: #2f7d5b;
+    --radius: 18px;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+    min-height: 100dvh;
+    -webkit-font-smoothing: antialiased;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .wrap {
+    max-width: 520px;
+    margin: 0 auto;
+    padding: calc(20px + env(safe-area-inset-top)) 18px calc(28px + env(safe-area-inset-bottom));
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+  }
+  .brand {
+    font-size: 13px;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--gold);
+    font-weight: 700;
+  }
+  h1, h2 {
+    font-family: ui-serif, "New York", Georgia, "Times New Roman", serif;
+    font-weight: 600;
+    line-height: 1.15;
+    margin: 0;
+  }
+  h1 { font-size: 34px; margin-top: 10px; }
+  h2 { font-size: 28px; }
+  p { line-height: 1.5; }
+  .muted { color: var(--ink-soft); }
+  .screen { display: none; flex: 1; flex-direction: column; animation: in .25s ease; }
+  .screen.active { display: flex; }
+  @keyframes in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+
+  .hero {
+    background: var(--ink);
+    color: #fff;
+    border-radius: var(--radius);
+    padding: 28px 22px 26px;
+    margin: 4px 0 20px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "";
+    position: absolute;
+    right: -40px; top: -40px;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    border: 2px solid rgba(184,134,47,.55);
+  }
+  .hero .brand { color: #e2bd73; }
+  .hero h1 { color: #fff; }
+  .hero p { color: #d3d8e4; margin: 12px 0 0; }
+
+  .facts { list-style: none; padding: 0; margin: 0 0 24px; display: grid; gap: 10px; }
+  .facts li {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    padding: 13px 14px 13px 44px;
+    position: relative;
+    line-height: 1.35;
+    font-size: 15px;
+  }
+  .facts li::before {
+    content: "";
+    position: absolute;
+    left: 15px; top: 50%;
+    width: 16px; height: 16px;
+    margin-top: -8px;
+    border-radius: 50%;
+    background: var(--gold-soft);
+    box-shadow: inset 0 0 0 5px var(--gold);
+  }
+
+  .progress { display: flex; align-items: center; gap: 12px; margin-bottom: 22px; }
+  .bar { flex: 1; height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .bar i { display: block; height: 100%; width: 0; background: var(--gold); border-radius: 3px; transition: width .3s ease; }
+  .step-count { font-size: 13px; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+  .card {
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: var(--radius);
+    padding: 24px 20px;
+  }
+  .kicker { font-size: 13px; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: .1em; margin-bottom: 8px; }
+  .question { font-size: 18px; margin: 12px 0 20px; color: var(--ink); }
+
+  label.lbl { display: block; font-size: 13px; color: var(--ink-soft); margin-bottom: 6px; }
+  input[type=text], textarea {
+    width: 100%;
+    font: inherit;
+    font-size: 17px;
+    color: var(--ink);
+    background: #fff;
+    border: 1.5px solid var(--line);
+    border-radius: 12px;
+    padding: 14px 14px;
+    outline: none;
+    transition: border-color .15s, box-shadow .15s;
+  }
+  textarea { min-height: 96px; resize: vertical; line-height: 1.4; }
+  input[type=text]:focus, textarea:focus { border-color: var(--gold); box-shadow: 0 0 0 4px rgba(184,134,47,.15); }
+  .hint { font-size: 13px; color: var(--ink-soft); margin-top: 8px; }
+
+  .spacer { flex: 1; min-height: 20px; }
+  .actions { display: flex; gap: 10px; margin-top: 20px; }
+  .btn {
+    appearance: none;
+    border: 0;
+    font: inherit;
+    font-size: 17px;
+    font-weight: 600;
+    border-radius: 14px;
+    padding: 16px 18px;
+    cursor: pointer;
+    transition: transform .08s, background .15s, opacity .15s;
+    min-height: 54px;
+  }
+  .btn:active { transform: scale(.98); }
+  .btn-primary { background: var(--ink); color: #fff; flex: 1; }
+  .btn-primary.skip { background: #8a93a8; }
+  .btn-ghost { background: transparent; color: var(--ink); border: 1.5px solid var(--line); }
+  .btn-gold { background: var(--gold); color: #fff; }
+  .btn-block { width: 100%; }
+  .btn-link { background: none; border: 0; color: var(--ink-soft); font: inherit; font-size: 14px; text-decoration: underline; padding: 10px; cursor: pointer; }
+
+  .thanks-item { border-top: 1px solid var(--line); padding-top: 18px; margin-top: 18px; position: relative; }
+  .thanks-item:first-of-type { border-top: 0; padding-top: 0; margin-top: 0; }
+  .thanks-item .row { margin-bottom: 12px; }
+  .remove { position: absolute; right: 0; top: 14px; background: none; border: 0; color: var(--ink-soft); font-size: 14px; padding: 4px; cursor: pointer; }
+  .thanks-item:first-of-type .remove { top: -4px; }
+  .add { margin-top: 16px; width: 100%; border-style: dashed; color: var(--gold); border-color: var(--gold); font-size: 16px; }
+
+  .review { list-style: none; padding: 0; margin: 0; }
+  .review li {
+    display: flex; align-items: center; gap: 12px;
+    padding: 14px 4px;
+    border-bottom: 1px solid var(--line);
+    cursor: pointer;
+  }
+  .review li:last-child { border-bottom: 0; }
+  .review .n { font-size: 13px; color: var(--gold); font-weight: 700; width: 20px; flex: none; font-variant-numeric: tabular-nums; }
+  .review .t { flex: 1; min-width: 0; }
+  .review .t b { display: block; font-size: 14px; font-weight: 600; color: var(--ink-soft); }
+  .review .t span { display: block; font-size: 16px; margin-top: 2px; word-break: break-word; }
+  .review .t span.empty { color: #a0a7b6; font-style: italic; }
+  .review .edit { font-size: 13px; color: var(--ink-soft); flex: none; }
+  .section-title { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: var(--ink-soft); margin: 26px 0 10px; }
+
+  .send { margin-top: 24px; display: grid; gap: 10px; }
+  .send .note { font-size: 14px; color: var(--ink-soft); line-height: 1.45; margin: 0 0 6px; }
+
+  .toast {
+    position: fixed; left: 50%; bottom: calc(24px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 20px);
+    background: var(--ink); color: #fff;
+    padding: 12px 18px; border-radius: 12px; font-size: 15px;
+    opacity: 0; pointer-events: none; transition: all .25s ease;
+    max-width: calc(100% - 36px); text-align: center;
+  }
+  .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+  .done-mark {
+    width: 64px; height: 64px; border-radius: 50%;
+    background: var(--gold-soft); color: var(--gold);
+    display: grid; place-items: center; font-size: 30px; margin: 30px 0 18px;
+  }
+  .fallback { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 20px; }
+  .fallback ol { padding-left: 22px; line-height: 1.5; }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <noscript>
+    <div class="fallback">
+      <div class="brand">ПАРИТЕТ. Ценим друг друга.</div>
+      <h2 style="margin:10px 0">Голосование по номинациям</h2>
+      <p>Страница открылась в упрощённом режиме. Пожалуйста, напишите ответы обычным сообщением в формате «1 — Фамилия Имя». Если затрудняетесь — пропустите номер.</p>
+      <ol>
+        <li>Мастер коммуникации</li>
+        <li>Мастер доводить до конца</li>
+        <li>Плечо команды</li>
+        <li>Орлиный глаз</li>
+        <li>Хранитель спокойствия</li>
+        <li>Двигатель идей</li>
+        <li>Коллега, которому хочется сказать спасибо</li>
+        <li>Улыбка года</li>
+        <li>Мастер многозадачности</li>
+        <li>Чувство юмора года</li>
+      </ol>
+    </div>
+  </noscript>
+
+  <!-- Приветствие -->
+  <section class="screen" id="s-intro">
+    <div class="hero">
+      <div class="brand">ПАРИТЕТ</div>
+      <h1>Ценим друг друга</h1>
+      <p>Выберите коллег, которые больше всего запомнились вам в этом году. Победителей объявим на корпоративе.</p>
+    </div>
+    <ul class="facts">
+      <li>Голосование анонимное: ваше имя нигде не указывается</li>
+      <li>Можно назвать любого сотрудника — из любого отдела, на любой должности, в офисе или на удалёнке</li>
+      <li>Если затрудняетесь с ответом, вопрос можно пропустить</li>
+      <li>10 номинаций, около 3 минут</li>
+    </ul>
+    <div class="spacer"></div>
+    <button class="btn btn-primary btn-block" id="start">Начать</button>
+    <button class="btn-link" id="reset" hidden>Начать заново</button>
+  </section>
+
+  <!-- Номинация -->
+  <section class="screen" id="s-q">
+    <div class="progress"><div class="bar"><i id="bar"></i></div><div class="step-count" id="count"></div></div>
+    <div class="card">
+      <div class="kicker" id="q-kicker"></div>
+      <h2 id="q-title"></h2>
+      <p class="question muted" id="q-text"></p>
+      <label class="lbl" for="q-input">Фамилия и имя коллеги</label>
+      <input type="text" id="q-input" autocomplete="off" autocapitalize="words" spellcheck="false" enterkeyhint="next" placeholder="Например, Иванова Анна">
+      <div class="hint">Оставьте поле пустым, если затрудняетесь ответить</div>
+    </div>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="q-back" aria-label="Назад">←</button>
+      <button class="btn btn-primary" id="q-next">Далее</button>
+    </div>
+  </section>
+
+  <!-- Благодарности -->
+  <section class="screen" id="s-thanks">
+    <div class="progress"><div class="bar"><i style="width:100%"></i></div><div class="step-count">Бонус</div></div>
+    <div class="card">
+      <div class="kicker">По желанию</div>
+      <h2>Слова благодарности</h2>
+      <p class="question muted">Хотите поблагодарить кого-то из коллег — неважно, за что и попал ли он в номинации? Напишите пару тёплых слов, мы их передадим.</p>
+      <div id="thanks-list"></div>
+      <button class="btn btn-ghost add" id="thanks-add">+ Поблагодарить ещё одного коллегу</button>
+    </div>
+    <div class="spacer"></div>
+    <div class="actions">
+      <button class="btn btn-ghost" id="t-back" aria-label="Назад">←</button>
+      <button class="btn btn-primary" id="t-next">Далее</button>
+    </div>
+  </section>
+
+  <!-- Проверка и отправка -->
+  <section class="screen" id="s-review">
+    <div class="brand">Почти готово</div>
+    <h2 style="margin:8px 0 6px">Проверьте ответы</h2>
+    <p class="muted" style="margin:0 0 6px;font-size:15px">Нажмите на строку, чтобы изменить ответ.</p>
+    <div class="card" style="padding:6px 16px">
+      <ul class="review" id="review-list"></ul>
+    </div>
+    <div id="review-thanks"></div>
+    <div class="send">
+      <p class="note">Отправьте ответы организаторам. В тексте нет вашего имени — только номинации и коллеги.</p>
+      <button class="btn btn-gold btn-block" id="share">Отправить ответы</button>
+      <button class="btn btn-ghost btn-block" id="copy">Скопировать текст</button>
+      <button class="btn-link" id="download">Скачать файлом</button>
+    </div>
+  </section>
+
+  <!-- Готово -->
+  <section class="screen" id="s-done">
+    <div class="done-mark">✓</div>
+    <h2>Спасибо!</h2>
+    <p class="muted">Если вы ещё не отправили ответы, вернитесь назад — текст сохранён на этом телефоне.</p>
+    <div class="spacer"></div>
+    <button class="btn btn-ghost btn-block" id="done-back">Вернуться к ответам</button>
+  </section>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function () {
+  var NOMS = [
+    ["Мастер коммуникации", "Кто умеет находить общий язык с самыми разными клиентами?"],
+    ["Мастер доводить до конца", "Кто доводит до результата даже самые трудоёмкие задачи?"],
+    ["Плечо команды", "К кому вы обращаетесь, когда нужна помощь, и знаете, что вам помогут?"],
+    ["Орлиный глаз", "Кто замечает ошибку, которую уже пропустили три человека?"],
+    ["Хранитель спокойствия", "Кто сохраняет самообладание, когда всё срочно и одновременно?"],
+    ["Двигатель идей", "Кто предлагает выход, когда команда уже перебрала очевидные варианты?"],
+    ["Коллега, которому хочется сказать спасибо", "Кто особенно выручил вас в этом году?"],
+    ["Улыбка года", "Кто из коллег чаще всего поднимает вам настроение и заряжает своим оптимизмом?"],
+    ["Мастер многозадачности", "Кто умеет успешно справляться с несколькими задачами одновременно?"],
+    ["Чувство юмора года", "Кто из коллег умеет удачной шуткой сделать рабочий день приятнее?"]
+  ];
+  var KEY = "paritet-nominations-2026";
+  var $ = function (id) { return document.getElementById(id); };
+
+  var state = load() || fresh();
+  var idx = 0;          // текущая номинация
+  var fromReview = false;
+
+  function fresh() {
+    return { answers: NOMS.map(function () { return ""; }), thanks: [{ to: "", text: "" }], code: makeCode(), started: false };
+  }
+  function makeCode() {
+    var a = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", s = "";
+    var r = (window.crypto && crypto.getRandomValues) ? crypto.getRandomValues(new Uint8Array(6)) : null;
+    for (var i = 0; i < 6; i++) s += a[(r ? r[i] : Math.floor(Math.random() * 256)) % a.length];
+    return s;
+  }
+  function load() {
+    try {
+      var s = JSON.parse(localStorage.getItem(KEY));
+      if (s && s.answers && s.answers.length === NOMS.length) return s;
+    } catch (e) {}
+    return null;
+  }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {} }
+
+  function clean(s) { return String(s || "").replace(/\s+/g, " ").trim(); }
+
+  function show(id) {
+    var all = document.querySelectorAll(".screen");
+    for (var i = 0; i < all.length; i++) all[i].classList.remove("active");
+    $(id).classList.add("active");
+    window.scrollTo(0, 0);
+  }
+
+  // ---------- Приветствие
+  if (state.started) { $("start").textContent = "Продолжить"; $("reset").hidden = false; }
+  $("start").onclick = function () { state.started = true; save(); idx = 0; renderQ(); show("s-q"); };
+  $("reset").onclick = function () {
+    if (!confirm("Стереть ответы и начать заново?")) return;
+    state = fresh(); save(); $("start").textContent = "Начать"; $("reset").hidden = true;
+  };
+
+  // ---------- Номинации
+  var input = $("q-input");
+  function renderQ() {
+    var n = NOMS[idx];
+    $("q-kicker").textContent = "Номинация " + (idx + 1);
+    $("q-title").textContent = n[0];
+    $("q-text").textContent = n[1];
+    $("count").textContent = (idx + 1) + " из " + NOMS.length;
+    $("bar").style.width = ((idx) / NOMS.length * 100) + "%";
+    input.value = state.answers[idx];
+    updateNext();
+  }
+  function updateNext() {
+    var empty = !clean(input.value);
+    var btn = $("q-next");
+    if (fromReview) { btn.textContent = "Сохранить"; btn.classList.remove("skip"); return; }
+    btn.textContent = empty ? "Пропустить" : "Далее";
+    btn.classList.toggle("skip", empty);
+  }
+  input.addEventListener("input", function () { state.answers[idx] = input.value; save(); updateNext(); });
+  input.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); next(); } });
+  function next() {
+    state.answers[idx] = clean(input.value); save();
+    if (fromReview) { fromReview = false; renderReview(); show("s-review"); return; }
+    if (idx < NOMS.length - 1) { idx++; renderQ(); }
+    else { renderThanks(); show("s-thanks"); }
+  }
+  $("q-next").onclick = next;
+  $("q-back").onclick = function () {
+    state.answers[idx] = clean(input.value); save();
+    if (fromReview) { fromReview = false; renderReview(); show("s-review"); return; }
+    if (idx === 0) show("s-intro"); else { idx--; renderQ(); }
+  };
+
+  // ---------- Благодарности
+  function renderThanks() {
+    var box = $("thanks-list");
+    box.innerHTML = "";
+    if (!state.thanks.length) state.thanks.push({ to: "", text: "" });
+    state.thanks.forEach(function (t, i) {
+      var d = document.createElement("div");
+      d.className = "thanks-item";
+      d.innerHTML =
+        '<div class="row"><label class="lbl">Кому</label>' +
+        '<input type="text" autocomplete="off" autocapitalize="words" spellcheck="false" placeholder="Фамилия и имя коллеги"></div>' +
+        '<div class="row"><label class="lbl">Что хотите сказать</label>' +
+        '<textarea placeholder="Спасибо за…"></textarea></div>' +
+        (state.thanks.length > 1 ? '<button class="remove" type="button">Удалить</button>' : "");
+      var inp = d.querySelector("input"), ta = d.querySelector("textarea");
+      inp.value = t.to; ta.value = t.text;
+      inp.oninput = function () { t.to = inp.value; save(); updateTNext(); };
+      ta.oninput = function () { t.text = ta.value; save(); updateTNext(); };
+      var rm = d.querySelector(".remove");
+      if (rm) rm.onclick = function () { state.thanks.splice(i, 1); save(); renderThanks(); };
+      box.appendChild(d);
+    });
+    updateTNext();
+  }
+  function filledThanks() {
+    return state.thanks.filter(function (t) { return clean(t.to) || clean(t.text); });
+  }
+  function updateTNext() {
+    var b = $("t-next");
+    if (fromReview) { b.textContent = "Сохранить"; b.classList.remove("skip"); return; }
+    var empty = !filledThanks().length;
+    b.textContent = empty ? "Пропустить" : "Далее";
+    b.classList.toggle("skip", empty);
+  }
+  $("thanks-add").onclick = function () {
+    state.thanks.push({ to: "", text: "" }); save(); renderThanks();
+    var all = document.querySelectorAll("#thanks-list input");
+    all[all.length - 1].focus();
+  };
+  $("t-next").onclick = function () { fromReview = false; renderReview(); show("s-review"); };
+  $("t-back").onclick = function () {
+    if (fromReview) { fromReview = false; renderReview(); show("s-review"); return; }
+    idx = NOMS.length - 1; renderQ(); show("s-q");
+  };
+
+  // ---------- Проверка
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function renderReview() {
+    var ul = $("review-list");
+    ul.innerHTML = "";
+    NOMS.forEach(function (n, i) {
+      var a = clean(state.answers[i]);
+      var li = document.createElement("li");
+      li.innerHTML = '<span class="n">' + (i + 1) + '</span><span class="t"><b>' + esc(n[0]) + '</b>' +
+        (a ? '<span>' + esc(a) + '</span>' : '<span class="empty">пропущено</span>') +
+        '</span><span class="edit">изменить</span>';
+      li.onclick = function () { fromReview = true; idx = i; renderQ(); show("s-q"); setTimeout(function () { input.focus(); }, 50); };
+      ul.appendChild(li);
+    });
+    var th = filledThanks();
+    var box = $("review-thanks");
+    var html = '<div class="section-title">Слова благодарности</div><div class="card" style="padding:6px 16px"><ul class="review">';
+    if (th.length) {
+      th.forEach(function (t) {
+        html += '<li data-t="1"><span class="t"><b>' + esc(clean(t.to) || "Кому — не указано") + '</b><span>' + esc(clean(t.text) || "—") + '</span></span><span class="edit">изменить</span></li>';
+      });
+    } else {
+      html += '<li data-t="1"><span class="t"><span class="empty">не добавлены</span></span><span class="edit">добавить</span></li>';
+    }
+    html += "</ul></div>";
+    box.innerHTML = html;
+    var items = box.querySelectorAll("li");
+    for (var k = 0; k < items.length; k++) items[k].onclick = function () { fromReview = true; renderThanks(); show("s-thanks"); };
+  }
+
+  // ---------- Текст ответа
+  function buildText() {
+    var lines = [];
+    lines.push("ПАРИТЕТ. Ценим друг друга — номинации");
+    lines.push("Код ответа: " + state.code);
+    lines.push("");
+    NOMS.forEach(function (n, i) {
+      lines.push((i + 1) + ". " + n[0] + ": " + (clean(state.answers[i]) || "—"));
+    });
+    var th = filledThanks();
+    if (th.length) {
+      lines.push("");
+      lines.push("Слова благодарности:");
+      th.forEach(function (t) {
+        lines.push("• " + (clean(t.to).replace(/:/g, " ") || "Коллеге") + ": " + (clean(t.text) || "Спасибо!"));
+      });
+    }
+    return lines.join("\n");
+  }
+
+  function toast(msg) {
+    var t = $("toast"); t.textContent = msg; t.classList.add("show");
+    clearTimeout(toast._t); toast._t = setTimeout(function () { t.classList.remove("show"); }, 2600);
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && window.isSecureContext) {
+      return navigator.clipboard.writeText(text).then(function () { return true; }, function () { return legacyCopy(text); });
+    }
+    return Promise.resolve(legacyCopy(text));
+  }
+  function legacyCopy(text) {
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.setAttribute("readonly", "");
+    ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+    document.body.appendChild(ta);
+    ta.select(); ta.setSelectionRange(0, text.length);
+    var ok = false;
+    try { ok = document.execCommand("copy"); } catch (e) {}
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  $("share").onclick = function () {
+    var text = buildText();
+    if (navigator.share) {
+      navigator.share({ text: text }).then(function () { show("s-done"); }, function (e) {
+        if (e && e.name === "AbortError") return;
+        copyText(text).then(function (ok) { toast(ok ? "Текст скопирован — вставьте его в сообщение" : "Не получилось — попробуйте «Скачать файлом»"); });
+      });
+    } else {
+      copyText(text).then(function (ok) {
+        toast(ok ? "Текст скопирован — вставьте его в сообщение организаторам" : "Не получилось — попробуйте «Скачать файлом»");
+      });
+    }
+  };
+  $("copy").onclick = function () {
+    copyText(buildText()).then(function (ok) { toast(ok ? "Скопировано — вставьте в сообщение организаторам" : "Не получилось скопировать"); });
+  };
+  $("download").onclick = function () {
+    var blob = new Blob([buildText()], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "nominacii-" + state.code + ".txt";
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    toast("Файл сохранён — отправьте его организаторам");
+  };
+  $("done-back").onclick = function () { renderReview(); show("s-review"); };
+
+  show("s-intro");
+})();
+</script>
+</body>
+</html>
