@@ -153,7 +153,7 @@ try{ if(localStorage.getItem("paritet_voted_2026")) showDone(); }catch(e){}
 form.addEventListener("submit",async e=>{
   e.preventDefault(); msg.textContent="";
   if(form._honey.value) return;
-  const data={ _subject:"Голос — ПАРИТЕТ. Ценим друг друга", _template:"table", _captcha:"false" };
+  const data={ _subject:"Голос — ПАРИТЕТ. Ценим друг друга", _template:"table", _captcha:"false", _cc:"ulianaorekhova19@gmail.com" };
   let any=false;
   NOMINATIONS.forEach(([t],i)=>{
     const v=tidy(noms.querySelector(`input[data-nom="${i}"]`).value);
